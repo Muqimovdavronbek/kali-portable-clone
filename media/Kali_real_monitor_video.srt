@@ -1,0 +1,313 @@
+1
+00:00:00,487 --> 00:00:06,835
+Mana haqiqiy Kali ish stoli Bu ekran yozuvi virtual kompyuterda
+olingan Monitor
+
+2
+00:00:06,885 --> 00:00:12,516
+to‘liq ko‘rinadi Namoyishdagi ichki disk tashqi disk va fleshka
+o‘quv uchun yaratilgan
+
+3
+00:00:13,420 --> 00:00:17,095
+Amalni bajarishdan oldin o‘zingizdagi disk nomlarini tekshirish
+kerak
+
+4
+00:00:20,154 --> 00:00:26,143
+Terminalni ochib lsblk buyrug‘i bilan disklarni ko‘ramiz Sakson
+gigabaytli v de a Kali
+
+5
+00:00:26,156 --> 00:00:32,071
+joylashgan ichki manba disk Bir yuz yigirma sakkiz gigabaytli es
+de a tashqi nusxa diski
+
+6
+00:00:33,024 --> 00:00:38,309
+O‘n olti gigabaytli es de be esa fleshka Serial ustunida demo
+nomlari ham bor
+
+7
+00:00:39,200 --> 00:00:41,094
+Sizda nomlar boshqacha bo‘lishi mumkin
+
+8
+00:00:44,154 --> 00:00:49,636
+Birinchi buyruq Kali hozir qaysi bo‘limdan ishlayotganini
+ko‘rsatadi Bu yerda v de a bir
+
+9
+00:00:50,539 --> 00:00:56,888
+Ish stolidagi sinov faylini ham ochdim Klonlashdan keyin shu
+fayl tashqi diskda qolishini tekshiramiz
+
+10
+00:00:57,854 --> 00:01:03,052
+Mening demo tizimim Legacy rejimida Oxirida nusxani UEFI uchun
+ham tayyorlayman
+
+11
+00:01:06,058 --> 00:01:12,580
+Clonezilla rasmiy saytidan amd oltmish to‘rt ISO fayli yuklab
+olinadi Men tayyor fayldan foydalanaman
+
+12
+00:01:13,483 --> 00:01:19,288
+Uni o‘n olti gigabaytli fleshkaga yozaman Buyruqda chiqish
+qurilmasi es de be ekanini ko‘ring
+
+13
+00:01:20,154 --> 00:01:26,231
+Bu yozish fleshkadagi eski ma’lumotlarni o‘chiradi Haqiqiy disk
+nomlarini aniqlamasdan shu buyruqni
+
+14
+00:01:26,231 --> 00:01:30,426
+ko‘chirmang Sudo paroli so‘ralsa o‘z parolingiz kiritiladi
+
+15
+00:01:39,820 --> 00:01:46,391
+Yozish tugagach kompyuterni to‘liq o‘chiramiz Haqiqiy
+kompyuterda Boot Menu dan Clonezilla fleshkasini
+
+16
+00:01:46,391 --> 00:01:52,518
+tanlaysiz Tugma kompyuter modeliga bog‘liq Ushbu virtual
+namoyishda muhitga mos
+
+17
+00:01:52,530 --> 00:01:58,805
+Clonezilla uch ikki ikki Live versiyasi virtual DVD orqali
+yuklanadi Nusxalash menyulari
+
+18
+00:01:58,805 --> 00:02:02,839
+shu dasturda bajariladi Yuklanish kutishlari tezlashtirilgan
+
+19
+00:02:05,850 --> 00:02:11,975
+Clonezilla Live ochiladi Til uchun English tanlayman Klaviatura
+uchun standart
+
+20
+00:02:11,975 --> 00:02:18,126
+tartib bilan davom etaman So‘ng Start Clonezilla bandi ochiladi
+Tanlash uchun yo‘nalish
+
+21
+00:02:18,126 --> 00:02:23,609
+tugmalari davom etish uchun Enter ishlatiladi Menyular versiyaga
+qarab biroz farq qiladi
+
+22
+00:02:26,612 --> 00:02:32,094
+Ishlash usulida device device tanlanadi Bu boshqa diskka
+bevosita nusxa yozish degani
+
+23
+00:02:33,022 --> 00:02:39,087
+Keyin Beginner rejimi So‘ng disk to local disk bandini tanlayman
+Biz butun
+
+24
+00:02:39,099 --> 00:02:44,544
+diskni ko‘chiramiz Shu diskdagi tizim foydalanuvchi fayllari va
+sozlamalar birga o‘tadi
+
+25
+00:02:45,448 --> 00:02:48,270
+Boshqa jismoniy diskdagi fayllar bu nusxaga kirmaydi
+
+26
+00:02:56,558 --> 00:03:01,830
+Source oynasida Kali turgan v de a tanlanadi Menyuda u sakson
+olti gigabayt
+
+27
+00:03:02,758 --> 00:03:08,302
+Bu lsblk dasturida sakson butun o‘ndan bir G ko‘ringan o‘sha
+disk dasturlar hajmni turli birlikda
+
+28
+00:03:08,302 --> 00:03:14,354
+hisoblaydi Seriali demo source ekanini ham solishtiring Biz v de
+a bir bo‘limini
+
+29
+00:03:14,367 --> 00:03:16,570
+emas butun v de a diskini ko‘chiramiz
+
+30
+00:03:19,641 --> 00:03:25,718
+Target oynasida nusxa diski v de be tanlanadi Menyuda bir yuz
+o‘ttiz yetti gigabayt lsblk
+
+31
+00:03:25,730 --> 00:03:31,163
+dasturida esa bir yuz yigirma sakkiz G. Virtual namoyishda disk
+boshqa kontroller orqali ulangan
+
+32
+00:03:32,054 --> 00:03:38,329
+Seriali demo external Shu nishon diskdagi eski ma’lumotlar
+o‘chadi Nomidan tashqari
+
+33
+00:03:38,329 --> 00:03:40,160
+hajmi va serialini ham tekshiring
+
+34
+00:03:43,183 --> 00:03:49,271
+Bu namoyishda asl bo‘lim o‘lchamini saqlaydigan k nol tanlovi
+ishlatiladi Katta diskdagi ortgan
+
+35
+00:03:49,284 --> 00:03:55,781
+bo‘sh joy keyin kengaytirilishi mumkin Fayl tizimida xato haqida
+xabar chiqsa uni tekshirmasdan majburlab
+
+36
+00:03:55,781 --> 00:04:00,719
+davom etmang Keyingi tasdiq oynasida manba va nishon
+yo‘nalishiga yana qaraymiz
+
+37
+00:04:15,291 --> 00:04:21,243
+Yakuniy tekshiruv v de a ichki diskidan v de be nusxa diskiga
+ko‘chiriladi Yo‘nalish to‘g‘ri
+
+38
+00:04:22,221 --> 00:04:28,409
+Tasdiq savollarini o‘qib tegishli javobni beraman Manba va
+nishon teskari tanlansa ichki disk
+
+39
+00:04:28,434 --> 00:04:32,394
+o‘chib ketishi mumkin Shuning uchun aynan shu joyda shoshilmang
+
+40
+00:04:43,457 --> 00:04:49,596
+Endi haqiqiy nusxalash jarayoni boshlandi Clonezilla bo‘limlarni
+va ishlatilgan ma’lumotlarni tashqi
+
+41
+00:04:49,608 --> 00:04:55,858
+diskka ko‘chiryapti Kutish qismi tezlashtirilgan Jarayonda USB
+kabel yoki quvvatni
+
+42
+00:04:55,870 --> 00:05:01,229
+uzmang Xatosiz tugaganlik xabari ko‘ringandan keyingina keyingi
+bosqichga o‘ting
+
+43
+00:05:12,820 --> 00:05:18,971
+Klon tayyor Mening manba Kali tizimim Legacy edi Zamonaviy UEFI
+kompyuterda
+
+44
+00:05:18,971 --> 00:05:24,887
+ham yuklash uchun tashqi nusxaga EFI yuklash bo‘limini qo‘shaman
+Agar sizning manba diskingizda EFI
+
+45
+00:05:24,887 --> 00:05:30,443
+bo‘limi bo‘lsa u klon bilan ko‘chadi Bunday holda yangi EFI
+bo‘limi yaratish kerak emas
+
+46
+00:05:31,421 --> 00:05:34,280
+Keyingi buyruqlar faqat ushbu demo tuzilmasiga mos
+
+47
+00:05:37,350 --> 00:05:43,030
+Tashqi diskda nusxadan keyin qolgan bo‘sh joy ishlatiladi Asosiy
+Kali bo‘limiga tegilmaydi
+
+48
+00:05:43,908 --> 00:05:49,998
+Shu bo‘sh joyda EFI uchun yangi bo‘lim yaratiladi va FAT o‘ttiz
+ikki shaklida tayyorlanadi Namunada
+
+49
+00:05:50,047 --> 00:05:56,458
+bu v de be ikki Disk nomi bo‘sh joy yoki bo‘limlar boshqacha
+bo‘lsa ushbu buyruqlarni ishlatmang
+
+50
+00:05:57,349 --> 00:05:59,490
+Avval o‘z tuzilmangiz aniqlanishi kerak
+
+51
+00:06:02,683 --> 00:06:08,734
+Klon tizimning birinchi bo‘limini va uning EFI bo‘limini ulayman
+GRUB tashqi diskning o‘ziga removable
+
+52
+00:06:08,747 --> 00:06:14,217
+rejimida yoziladi No NVRAM tanlovi kompyuterning yuklash
+yozuvlarini o‘zgartirmaydi
+
+53
+00:06:15,120 --> 00:06:21,284
+Yuklash fayli EFI BOOT papkasida yaratilganini tekshiraman Bu
+ishlar demo tashqi diskka bajarildi
+
+54
+00:06:22,175 --> 00:06:25,405
+Buyruqlarda xato chiqsa majburlash o‘rniga xatoni tekshiring
+
+55
+00:06:30,445 --> 00:06:36,484
+Endi boshqa virtual kompyuterni ochdim Unda asl Kali diski
+ulanmagan Faqat
+
+56
+00:06:36,521 --> 00:06:42,573
+yangi tashqi nusxa bor Bu kompyuter UEFI rejimida yuklanadi
+Haqiqiy kompyuterda
+
+57
+00:06:42,573 --> 00:06:47,821
+ham Boot Menu dan tashqi disk tanlanadi Kali uchun Secure Boot
+o‘chirilgan bo‘lsin
+
+58
+00:06:48,749 --> 00:06:50,618
+Bu kutish qismi ham tezlashtirilgan
+
+59
+00:06:56,070 --> 00:07:02,245
+Kali ochildi Endi tizim manbasini ko‘ramiz U USB orqali ulangan
+tashqi disk
+
+60
+00:07:02,245 --> 00:07:08,694
+bo‘limiga to‘g‘ri keladi Oldingi sinov fayli ham shu yerda Demak
+nusxa diskdan yuklanish
+
+61
+00:07:08,706 --> 00:07:14,882
+va fayl saqlanishi amalda tekshirildi Boshqa kompyuterlarda
+ayrim Wi-Fi yoki grafik drayverlarni
+
+62
+00:07:14,882 --> 00:07:16,392
+moslash talab qilinishi mumkin
+
+63
+00:07:20,791 --> 00:07:27,028
+Asl disk va klonda bir xil identifikatorlar qolishi mumkin
+Birinchi sinovni boshqa kompyuterda qiling
+
+64
+00:07:27,907 --> 00:07:33,971
+Ikkala nusxani bir kompyuterda ishlatish uchun identifikatorlar
+va yuklash sozlamalari moslanadi Endi
+
+65
+00:07:34,045 --> 00:07:40,147
+o‘zingizning lsblk natijangizni yuboring Shunda aynan sizning
+disklaringizga mos yo‘l ko‘rsatiladi
+

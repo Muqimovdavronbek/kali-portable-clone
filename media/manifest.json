@@ -1,0 +1,81 @@
+{
+  "created": "2026-10-28",
+  "files": [
+    {
+      "file": "01-disks.jpg",
+      "bytes": 93229,
+      "sha256": "840e1784a536b5247129dd6d9daa240fe94ae9cc1ea66ae09d089ecff05d8963"
+    },
+    {
+      "file": "02-source.jpg",
+      "bytes": 88144,
+      "sha256": "5b6f14400202106110c8a47b98a05a7c8ba9f329c0af04bb35544afff8c80dc7"
+    },
+    {
+      "file": "03-target.jpg",
+      "bytes": 85645,
+      "sha256": "fa832c0d3bd32d3accfd0c6ef81d12e4bb1b41ec57c744dea53ad7a6aa35d5a6"
+    },
+    {
+      "file": "04-clone-complete.jpg",
+      "bytes": 121818,
+      "sha256": "e8413d84a1efd9fe63fa25bdce30c6f5d88515e61e038559e9650a40c2fe1a5b"
+    },
+    {
+      "file": "05-grub.jpg",
+      "bytes": 59818,
+      "sha256": "a65174d99cd492cc9c4c5e7ba07693a9b0ce2eca448cb6f69623e8eea3400701"
+    },
+    {
+      "file": "06-booted-clone.jpg",
+      "bytes": 91818,
+      "sha256": "6c81c99668d1ffc5034bdabeb2f009353113b476a723e85d0ca902cdb6175832"
+    },
+    {
+      "file": "Kali_real_monitor_video.mp4",
+      "bytes": 12022896,
+      "sha256": "b118ee4742d9c8816b6880aaa32e18db642c279cadee52b437b794fa29aa0db1",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          },
+          {
+            "codec_name": "mov_text",
+            "codec_type": "subtitle"
+          },
+          {
+            "codec_name": "bin_data",
+            "codec_type": "data"
+          }
+        ],
+        "format": {
+          "duration": "462.743667"
+        }
+      }
+    },
+    {
+      "file": "Kali_real_monitor_video.srt",
+      "bytes": 7712,
+      "sha256": "418e1a00af2605539aedfd6a9f6229413db0bb077815ede0f6dad81244eef3f7"
+    },
+    {
+      "file": "Kali_real_monitor_video.vtt",
+      "bytes": 7090,
+      "sha256": "c5760aae24e8cbde05d37a2d76bb7f63227290353a493f982681b80a743b1933"
+    },
+    {
+      "file": "disk-map.svg",
+      "bytes": 2401,
+      "sha256": "55973002049bc30b228d233f4a81725dcda8f8bf7a98008052a2b29a305da047"
+    }
+  ]
+}

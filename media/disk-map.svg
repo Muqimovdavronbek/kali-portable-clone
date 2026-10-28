@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc">
+<title id="title">Kali tizimini tashqi diskka ko‘chirish</title>
+<desc id="desc">Ichki manba diskdan tashqi nusxa diskiga klonlash. Alohida fleshka Clonezilla Live tizimini yuklaydi.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#38bdf8"/></marker></defs>
+<rect width="1200" height="490" rx="24" fill="#0b1220"/>
+<g font-family="Arial, sans-serif">
+<text x="50" y="65" fill="#f1f5f9" font-size="32" font-weight="700">KALI — O‘Z MUHITINGIZNI OLIB YURING</text>
+<text x="50" y="100" fill="#94a3b8" font-size="19">Dasturlar · fayllar · extensionlar · shaxsiy sozlamalar</text>
+<rect x="50" y="145" width="390" height="175" rx="16" fill="#112b2b" stroke="#34d399" stroke-width="2"/>
+<text x="78" y="184" fill="#6ee7b7" font-size="18" font-weight="700">1 · MANBA</text>
+<text x="78" y="224" fill="#f1f5f9" font-size="27" font-weight="700">Ichki Kali diski</text>
+<text x="78" y="260" fill="#cbd5e1" font-size="18">Model + serial + umumiy hajm</text>
+<text x="78" y="290" fill="#cbd5e1" font-size="18">Butun disk tanlanadi</text>
+<path d="M465 230H705" stroke="#38bdf8" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="500" y="202" fill="#7dd3fc" font-size="19" font-weight="700">KLONLASH</text>
+<rect x="740" y="145" width="410" height="175" rx="16" fill="#342317" stroke="#fb923c" stroke-width="2"/>
+<text x="768" y="184" fill="#fdba74" font-size="18" font-weight="700">2 · NISHON</text>
+<text x="768" y="224" fill="#f1f5f9" font-size="27" font-weight="700">Tashqi USB SSD / HDD</text>
+<text x="768" y="260" fill="#cbd5e1" font-size="18">Sig‘im manbadan kam bo‘lmasin</text>
+<text x="768" y="290" fill="#fdba74" font-size="18" font-weight="700">ESKI MA’LUMOTLAR O‘CHADI</text>
+<rect x="50" y="350" width="1100" height="90" rx="16" fill="#17233b"/>
+<text x="78" y="388" fill="#a5b4fc" font-size="20" font-weight="700">3 · ALOHIDA FLESHKA — Clonezilla Live</text>
+<text x="78" y="418" fill="#cbd5e1" font-size="18">Undan kompyuterni yuklaysiz. Klonlash hozirgi Kali ishlamayotgan paytda bajariladi.</text>
+<text x="50" y="469" fill="#64748b" font-size="14">Dava Developer · Sxemadagi vazifalar aniq; haqiqiy disk nomlarini lsblk bilan tekshiring.</text>
+</g></svg>

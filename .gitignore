@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.iso
+*.img
+*.qcow2
+*.vdi
+*.vmdk
+*.log
+doctor*.json
+report*.json
+.env
+.env.*
+dist/
