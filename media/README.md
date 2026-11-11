@@ -1,42 +1,29 @@
-# Video va kadrlar
+# Demonstration video and frames
 
-`Kali_real_monitor_video.mp4`: o‘zbekcha ovozli, 1920×1080, taxminan **7:43**.
-Namoyish virtual kompyuterda yozilgan. Undagi Kali/Clonezilla oynalari haqiqiy,
-disklar esa o‘quv uchun yaratilgan demo qurilmalardir.
+[Existing video](Kali_real_monitor_video.mp4): 1920×1080, approximately 7:43. It was recorded in virtual machines using real Kali/Clonezilla interfaces and demo disks. The video file remains unchanged.
 
-| Vaqt | Qism |
+| Time | Chapter |
 | --- | --- |
-| 00:00 | Demo va disk nomlari haqida eslatma |
-| 00:20 | lsblk: ichki disk, tashqi disk va fleshka |
-| 00:44 | Root bo‘lim va oldingi sinov fayli |
-| 01:06 | ISO fayli va demo fleshkaga yozish |
-| 01:39 | Clonezilla’ni yuklash |
-| 02:05 | Til, klaviatura va ish rejimi |
-| 02:56 | Source — manba disk |
-| 03:19 | Target — nishon disk |
-| 03:43 | Bo‘lim jadvali va tasdiqlar |
-| 04:43 | Nusxalash jarayoni |
-| 05:12 | Legacy demo uchun UEFI qo‘shish izohi |
-| 06:02 | GRUB removable yuklagichi |
-| 06:30 | Faqat tashqi disk bilan boshqa VM |
-| 06:56 | Nusxadan ochilgan Kali va sinov fayli |
-| 07:20 | UUID va haqiqiy disk tuzilmasi haqida eslatma |
+| 00:00 | Demo disk names |
+| 00:20 | Source, target and boot USB |
+| 00:44 | Root partition and test file |
+| 01:06 | ISO and demo USB writing |
+| 01:39 | Start Clonezilla |
+| 02:05 | Language, keyboard and mode |
+| 02:56 | Source disk |
+| 03:19 | Target disk |
+| 03:43 | Partition table and confirmations |
+| 04:43 | Copying |
+| 05:12 | EFI explanation for the Legacy demo |
+| 06:02 | Removable GRUB loader |
+| 06:30 | VM with only the external disk |
+| 06:56 | Booted clone and test file |
+| 07:20 | UUID and real disk layout |
 
-SRT va VTT subtitrlar shu yozuvdan chiqarilgan. Rasmlar videoning o‘zidan olingan.
-`disk-map.svg` — qo‘llanma uchun tuzilgan aniq vazifa sxemasi, terminal skrinshoti emas.
-GitHub MP4’ni ijro etmasa, fayl sahifasida **Download raw file** orqali yuklab,
-VLC yoki telefon pleyerida oching. Yonidagi SRT faylni ham bir xil papkaga qo‘ysangiz,
-ko‘p pleyerlar uni topadi. Videoda subtitr trek ham bor.
+Frames were extracted from this recording. The disk-map SVG explains device roles; it is not a terminal screenshot.
 
-## E’tiborli farqlar
+If GitHub cannot play the MP4, download the raw file and open it in a media player. Existing subtitle files are retained.
 
-- ISO yozilganidan keyingi namoyishda moslik sabab Clonezilla virtual DVD’dan ochilgan.
-  Bu fleshkadan yuklanishning har bir haqiqiy apparatda sinovi emas.
-- Tashqi disk Kali’da `/dev/sda`, Clonezilla VM’da `/dev/vdb` bo‘lib ko‘rinadi:
-  model/serial/hajm orqali solishtirilgan.
-- Legacy → UEFI uchun yangi EFI yaratish faqat demo diskning bo‘sh joyiga moslangan.
-  Shu raqamlarni haqiqiy diskka ko‘chirmang; [UEFI qo‘llanmasini](../docs/05_UEFI.md) o‘qing.
-- Yordamchi dastur videodan keyin yaratilgan va undagi xom `dd` buyrug‘iga qo‘shimcha
-  tekshiruvlar beradi. Haqiqiy yozishda [flash yo‘riqnomasidan](../docs/03_FLASH.md) foydalaning.
+Demo device names can differ between environments. Its EFI partition boundaries must not be copied onto another disk. Follow the [UEFI guide](../docs/05_UEFI.md) and [verified ISO write procedure](../docs/03_FLASH.md) for actual operations.
 
-Fayl hajmlari, davomiylik va SHA256 qiymatlari `manifest.json` da qayd etilgan.
+Metadata is recorded in `manifest.json`.

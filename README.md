@@ -1,97 +1,72 @@
 # Kali Portable Clone
 
-**Dava Developer · v1.0.0 · O‘zbekcha qo‘llanma va yordamchi dastur**
+**A guided toolkit for moving an existing Kali installation to an external USB disk.**
 
-Hozirgi Kali tizimini dasturlar, GNOME/VS Code extensionlari, sozlamalar va
-fayllar bilan tashqi USB diskka ko‘chirish uchun to‘liq jamlanma.
-Tashqi diskdan USB boot’ni qo‘llaydigan mos Intel/AMD x86_64 kompyuterda yuklanasiz.
+![Disk roles](media/disk-map.svg)
 
-![Disklar vazifasi](media/disk-map.svg)
+**Version 1.0.0 · Linux x86_64**
 
-## Ishlaydimi?
+## What it does
 
-Clonezilla bilan butun diskni ko‘chirish amaliy usul. [Videoda](media/Kali_real_monitor_video.mp4)
-virtual kompyuterdagi haqiqiy Kali va Clonezilla oynalari, nusxalash va nusxadan
-UEFI orqali yuklanish ko‘rsatilgan. Demo disklar ishlatilgan.
+- Inspect disks, partitions, boot mode and installed tool versions.
+- Produce a source-to-target cloning plan.
+- Write a verified Clonezilla ISO to a dedicated boot USB after explicit confirmation.
+- Guide the Clonezilla disk-to-disk workflow and UEFI recovery.
 
-**Sizning diskingiz va boshqa haqiqiy kompyuterlarda bu jamlanma hali sinalmagan.**
-Barcha kompyuterlarda 100% ishlash kafolati berilmaydi. Disk tuzilmasi, arxitektura,
-USB boot, UEFI/Legacy va qurilma drayverlari mos bo‘lishi kerak.
-[Tekshiruv holati](docs/07_TESTING.md) va [moslik](docs/06_COMPATIBILITY.md) bilan tanishing.
+The Python helper does not perform hidden cloning or automatic formatting. The actual system clone is made in Clonezilla Live.
 
-Yordamchi `doctor` bilan tekshiradi, `plan` bilan reja tuzadi va `flash` bilan
-Clonezilla ISO’ni fleshkaga yozadi. **Tizimni klonlash Clonezilla Live menyusida
-bajariladi. Yordamchi yashirin klonlash yoki avtomatik formatlash bajarmaydi.**
+## Quick start
 
-## Boshlash
-
-GitHub’da hisobingizga kiring → **Code → Download ZIP** → arxivni oching.
-Terminalni ochilgan `kali-portable-clone-main` papkasida ishga tushiring.
+Use Linux with Python 3.10+, util-linux and GNU coreutils.
 
 ```bash
-python3 --version
+git clone https://github.com/Muqimovdavronbek/kali-portable-clone.git
+cd kali-portable-clone
 python3 kali_clone.py --version
 python3 kali_clone.py doctor
+python3 kali_clone.py versions
 ```
 
-Faqat ko‘rish uchun ushbu buyruqlar sudo talab qilmaydi va diskka yozmaydi.
-`doctor` hisobotingizda disk seriallari va lokal manzillar bor: uni ommaviy
-repozitoriyga qo‘shishdan oldin shaxsiy qismlarni olib tashlang.
-
-Buyruqni kompyuteringizga o‘rnatish:
+Optional user installation:
 
 ```bash
 python3 install.py
 "$HOME/.local/bin/kali-clone" doctor
 ```
 
-O‘rnatish internetga chiqmaydi, xizmat qo‘shmaydi va foydalanuvchining
-`~/.local/` papkasidan foydalanadi. Batafsil: [o‘rnatish](docs/01_INSTALL.md).
+Inspection commands do not write to disks. Inspect their output before sharing it, since disk serials and local paths may be included.
 
-## Ketma-ket yo‘riqnoma
+## Workflow
 
-1. [O‘rnatish va ishga tushirish](docs/01_INSTALL.md)
-2. [Uchta diskni aniqlash](docs/02_DISKS.md)
-3. [Clonezilla fleshkasini tayyorlash](docs/03_FLASH.md)
-4. [Butun diskni klonlash](docs/04_CLONE.md)
-5. [UEFI / GRUB va mavjud EFI bo‘limi](docs/05_UEFI.md)
-6. [Boshqa kompyuterda sinash va muammolar](docs/06_COMPATIBILITY.md)
-7. [Nima tekshirilgan, nima hali sinalmagan](docs/07_TESTING.md)
-8. [Versiyalar](docs/VERSIONS.md) · [manbalar](docs/SOURCES.md)
+1. [Install the helper](docs/01_INSTALL.md).
+2. [Identify the three disks](docs/02_DISKS.md).
+3. [Prepare the Clonezilla boot USB](docs/03_FLASH.md).
+4. [Clone the complete source disk](docs/04_CLONE.md).
+5. [Handle UEFI/GRUB if needed](docs/05_UEFI.md).
+6. [Test on another computer](docs/06_COMPATIBILITY.md).
 
-## Kodlar
+**Cloning erases the selected target disk.** Confirm source and target identities. An initial clone-boot test should be performed without the original disk connected because UUIDs may be duplicated.
+
+## Video
+
+[Watch the existing demonstration](media/Kali_real_monitor_video.mp4) · [Chapters](media/README.md)
+
+![Disk inspection demo](media/01-disks.jpg)
+![Clonezilla source disk demo](media/02-source.jpg)
+![Booted clone demo](media/06-booted-clone.jpg)
+
+The video shows a virtual-machine demonstration, not validation on your own disks or every physical computer.
+
+## Validation
 
 ```bash
-# O‘qish: disklar, bo‘limlar, boot rejimi va o‘rnatilgan versiyalar
-python3 kali_clone.py doctor
-python3 kali_clone.py versions
-
-# Faqat reja. NOMLARNI haqiqiy tekshirilgan butun disklar bilan almashtiring.
-python3 kali_clone.py plan --source /dev/MANBA_DISKI --target /dev/TASHQI_DISK
-
-# Dastur tekshiruvlari: haqiqiy diskka yozmaydi
 python3 -m unittest discover -s tests -v
 ```
 
-ISO yozish uchun [03_FLASH.md](docs/03_FLASH.md) dagi SHA256 va interaktiv tasdiq
-bosqichlarini bajaring. `--write` berilmasa `flash` ham faqat rejani ko‘rsatadi.
+[Validation scope](docs/07_TESTING.md) · [Version requirements](docs/VERSIONS.md)
 
-## Video va rasmlar
+Compatibility depends on architecture, boot mode, firmware and drivers. Separate physical disks are not automatically included in a single-disk clone.
 
-- [O‘zbekcha ovozli MP4 — 7 daqiqa 43 soniya](media/Kali_real_monitor_video.mp4)
-- [O‘zbekcha subtitr — SRT](media/Kali_real_monitor_video.srt)
-- [O‘zbekcha subtitr — VTT](media/Kali_real_monitor_video.vtt)
-- [Videodagi bo‘limlar va muhim izohlar](media/README.md)
+## License
 
-![Disklarni tekshirish — demo](media/01-disks.jpg)
-![Clonezilla — manba disk, demo](media/02-source.jpg)
-![Clonezilla — nishon disk, demo](media/03-target.jpg)
-![Nusxadan yuklangan Kali — demo](media/06-booted-clone.jpg)
-
-**Manba → nishon yo‘nalishini adashtirmang. Nishon diskdagi barcha ma’lumotlar
-o‘chadi.** Asl disk va klonda bir xil UUID qoladi; birinchi sinovni asl disk
-ulanmagan kompyuterda bajaring. Alohida jismoniy diskdagi `/home` yoki loyiha
-fayllari tanlangan bitta disk kloniga o‘zidan o‘zi kirmaydi.
-
-Original yordamchi kod: [MIT litsenziya](LICENSE). Tashqi dasturlar va videodagi
-interfeyslar haqida: [THIRD_PARTY.md](THIRD_PARTY.md).
+Original helper code: [MIT](LICENSE). External tools retain their [license and authorship notices](THIRD_PARTY.md).

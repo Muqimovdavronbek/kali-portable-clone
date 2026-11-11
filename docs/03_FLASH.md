@@ -1,46 +1,35 @@
-# Clonezilla fleshkasini tayyorlash
+# Prepare the Clonezilla boot USB
 
-1. [Rasmiy stable sahifadan](https://clonezilla.org/downloads/download.php?branch=stable)
-   **amd64 ISO** oling. Muayyan ISO faylining rasmiy SHA256 qiymatini ham oling.
-   Internetdagi tasodifiy izohdan hash olmang. Faylning o‘zidan hisoblangan hash
-   bilan uning o‘zini tekshirish ishonchli manba tekshiruvi bo‘la olmaydi.
-2. Fleshka ustidagi kerakli fayllarni boshqa joyga saqlang.
-3. Disks ilovasida fleshkaning ulangan bo‘limlarini **■** orqali ajrating.
-   Swap sifatida foydalanilayotgan bo‘lim ham faol bo‘lmasin. Yordamchi ularni
-   o‘zi majburlab ajratmaydi.
+Obtain the required amd64 Clonezilla ISO and its trusted published SHA-256 value. A checksum calculated only from the downloaded file is not an independent authenticity check.
 
-Quyidagi uch qiymatni o‘zingizniki bilan almashtiring:
+Back up the USB's files. Unmount its partitions and deactivate any swap on it. The helper does not force-unmount devices.
+
+Set these task-specific values to your verified files and device:
 
 ```bash
-ISO="$HOME/Downloads/clonezilla-live-3.3.3-37-amd64.iso"
-FLESHKA="/dev/disk/by-id/usb-HAQIQIY_FLESHKA_ID"
-SHA256="RASMIY_64_BELGILI_SHA256_QIYMATI"
+CLONE_ISO="$HOME/Downloads/clonezilla-live-amd64.iso"
+CLONE_USB="/dev/disk/by-id/usb-YOUR_VERIFIED_DEVICE_ID"
+CLONE_SHA256="THE_TRUSTED_64_CHARACTER_SHA256"
 ```
 
-Avval yozmasdan tekshiring:
+Inspect the dry run:
 
 ```bash
-python3 kali_clone.py flash --iso "$ISO" --device "$FLESHKA" --sha256 "$SHA256"
+python3 kali_clone.py flash --iso "$CLONE_ISO" --device "$CLONE_USB" --sha256 "$CLONE_SHA256"
 ```
 
-Rasmiy hash mos, qurilma butun USB disk, sig‘imi yetarli va barcha bo‘limlari
-ajratilgan bo‘lsa, buyruq `DRY RUN` rejasini chiqaradi. Hali hech narsa yozilmaydi.
+A valid ISO hash, whole USB disk, sufficient capacity and unmounted partitions are required. No data is written without `--write`.
 
-**Fleshkaning modeli va serialini tekshirgandan keyin**:
+After verifying model and serial:
 
 ```bash
-sudo python3 kali_clone.py flash --iso "$ISO" --device "$FLESHKA" --sha256 "$SHA256" --write
+sudo python3 kali_clone.py flash --iso "$CLONE_ISO" --device "$CLONE_USB" --sha256 "$CLONE_SHA256" --write
 ```
 
-Dastur ekranda `ERASE ...` jumlasini ko‘rsatadi. O‘sha jumlani aynan kiriting.
-`yes`, quvur orqali javob yoki `--yes` bilan tasdiqlash yo‘q.
-Disk qayta tekshiriladi; almashgan yoki qayta avtomatik ulangan bo‘lsa yozish bekor qilinadi.
+Type the exact displayed `ERASE ...` confirmation. Piped confirmation and `--yes` are not supported. Device/ISO changes or remounting cause the operation to stop.
 
-**Yozish fleshkadagi mavjud ma’lumotlarni o‘chiradi.** ISO yozish va kompyuter
-diskini klonlash boshqa-boshqa amallar. Bu buyruq Kali ichki diskini nusxalamaydi.
+**Writing erases this USB.** Preparing the boot USB is separate from cloning the Kali source disk.
 
-O‘rnatilgan buyruq bilan ishlashni xohlasangiz `python3 kali_clone.py` o‘rniga
-`"$HOME/.local/bin/kali-clone"` yozing. Sudo ishlatilganda ham shu to‘liq yo‘lni bering.
+After a successful write, shut down and select the USB in the boot menu. If it fails, inspect the ISO integrity, USB port, firmware boot support and UEFI/Legacy mode.
 
-Yozish xatosiz tugagach kompyuterni to‘liq o‘chiring, Boot Menu orqali fleshkani
-tanlang. Fleshka ishlamasa ISO xeshi, USB port, USB boot sozlamasi va yuklash rejimini tekshiring.
+[Clone the source disk](04_CLONE.md)

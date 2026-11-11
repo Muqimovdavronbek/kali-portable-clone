@@ -1,22 +1,18 @@
-# Butun diskni klonlash
+# Clone the complete disk
 
-Muhim fayllarni yana bir mustaqil joyga zaxiralang. Klonlashda noto‘g‘ri nishon
-tanlash qaytarib bo‘lmaydigan yo‘qotishga olib kelishi mumkin.
+Back up important files independently. A mistaken target selection causes irreversible data loss.
 
-Hozirgi Kali ichida disklar aniqlangach, o‘qish rejimida reja ko‘rish mumkin:
+Inspect the plan using verified whole-disk paths:
 
 ```bash
-python3 kali_clone.py plan --source /dev/MANBA_DISKI --target /dev/TASHQI_DISK
+python3 kali_clone.py plan --source /dev/VERIFIED_SOURCE_DISK --target /dev/VERIFIED_EXTERNAL_DISK
 ```
 
-Nomlarni tekshirilgan butun disklar bilan almashtiring. Yordamchi hajm,
-mantiqiy sektor mosligi, nishon USB ekanini va u band emasligini tekshiradi.
-Reja klonlashni boshlamaydi. Rejada ham serial/hajm/modelni yozib oling.
+The plan checks capacity, sector compatibility, USB target status and whether devices are busy. It does not start cloning. Record model, serial and capacity.
 
 ## Clonezilla Live
 
-Hozirgi Kali’dan chiqing va alohida Clonezilla Live fleshkasidan yuklaning.
-Asosiy Kali ishlayotgan diskdan ishlayotgan holda uning xom nusxasini olmang.
+Shut down the installed Kali system and boot a separate Clonezilla Live environment. Do not raw-clone a mounted running source system.
 
 ```text
 English
@@ -27,27 +23,19 @@ Beginner
 disk_to_local_disk
 ```
 
-| Oyna | Tanlov |
+| Selection | Value |
 | --- | --- |
-| Source | Kali joylashgan butun ichki disk |
-| Target | Nusxa uchun tashqi butun USB disk |
-| Partition table | Videodagi kabi o‘lchamni saqlash uchun `-k0` |
-| Yakun | Poweroff |
+| Source | Whole disk containing the existing Kali system |
+| Target | Whole external USB disk for the clone |
+| Partition table | `-k0` to retain original sizes, as in the demo |
+| Finish | Poweroff |
 
-**Target diskdagi barcha ma’lumotlar o‘chadi.** Tasdiqlarni o‘qib, yo‘nalish
-va identifikatorlarni tekshiring. Fayl tizimi xatosi chiqsa majburlab davom etmang.
-USB kabeli va elektr quvvatini uzmang. Xatosiz yakunlanganlik xabarini kuting.
+**All target data is erased.** Verify identifiers and direction at each confirmation. Do not force filesystem failures or disconnect power/cables during copying.
 
-![Manba tanlash](../media/02-source.jpg)
-![Nishon tanlash](../media/03-target.jpg)
-![Demo klonlash yakuni](../media/04-clone-complete.jpg)
+![Source selection](../media/02-source.jpg)
+![Target selection](../media/03-target.jpg)
+![Demo completion](../media/04-clone-complete.jpg)
 
-`-k0` bilan kattaroq diskning ortiqcha joyi bo‘sh qolishi mumkin. Uni keyin
-alohida reja bilan kengaytirish mumkin; ushbu yordamchi bo‘limlarni o‘zi kengaytirmaydi.
+With `-k0`, extra capacity on a larger target can remain unallocated. The helper does not automatically expand partitions. Separate physical disks and cloud-only files are not included.
 
-Tanlangan diskning bo‘limlari ko‘chadi. `/home` yoki loyihalar boshqa jismoniy
-diskda bo‘lsa, ular uchun alohida nusxa zarur. Bulutda faqat onlayn turgan
-fayllar yoki faqat firmware’da saqlangan sozlamalar disk kloni bilan ko‘chmaydi.
-
-Keyin [UEFI](05_UEFI.md) va [birinchi sinov](06_COMPATIBILITY.md) qismini bajaring.
-Rasmiy ko‘rsatma: [Clonezilla disk-to-disk](https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live%2Fdoc%2F03_Disk_to_disk_clone).
+Continue with [UEFI](05_UEFI.md) and the [first boot test](06_COMPATIBILITY.md).

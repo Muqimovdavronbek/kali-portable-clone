@@ -1,12 +1,6 @@
-# O‘rnatish
+# Install
 
-## Kerakli muhit
-
-Linux, Python **3.10 yoki yangiroq**, `lsblk` va `findmnt` (util-linux), GNU `dd`
-(coreutils). Kali’da odatda mavjud. Python paketlari yoki pip talablari yo‘q.
-Windows/macOS ichidan yordamchi bilan xom disk yozish qo‘llanmaydi.
-
-Tekshiring:
+Requirements: Linux, Python 3.10+, util-linux (`lsblk`, `findmnt`) and GNU coreutils (`dd`). There are no pip dependencies. Raw disk writing from Windows/macOS is not supported by this helper.
 
 ```bash
 python3 --version
@@ -14,20 +8,11 @@ lsblk --version
 dd --version
 ```
 
-Agar zarur paketlar bo‘lmasa, Kali/Debian’da:
+On Kali/Debian, install missing dependencies with `sudo apt install python3 util-linux coreutils`.
 
-```bash
-sudo apt update
-sudo apt install python3 util-linux coreutils
-```
+## Download and inspect
 
-Klonlash uchun butun tizimni yangilash shart emas. Repo Clonezilla yoki Kali ISO
-faylini o‘z ichiga olmaydi; rasmiy yuklash manbalari [SOURCES.md](SOURCES.md) da.
-
-## ZIP orqali
-
-GitHub’da shu repo sahifasi → Code → Download ZIP → Extract.
-Fayl menejerida ochilgan papkada **Open in Terminal** ni bosing.
+Extract **Code → Download ZIP** or clone the repository, then run from its root:
 
 ```bash
 python3 kali_clone.py --version
@@ -36,25 +21,10 @@ python3 install.py
 "$HOME/.local/bin/kali-clone" --version
 ```
 
-`install.py` ni sudo bilan ishlatmang. Dastur odatda
-`~/.local/share/kali-portable-clone/kali_clone.py` ga ko‘chadi, ishga tushiruvchi
-esa `~/.local/bin/kali-clone` da yaratiladi. `XDG_DATA_HOME` belgilangan bo‘lsa,
-ma’lumot papkasi unga moslashadi. Repo keyinchalik ko‘chirilsa ham o‘rnatilgan
-buyruq ishlaydi. O‘rnatish tizim PATH sozlamalarini o‘zgartirmaydi.
+Run the installer without sudo. Files normally go under `~/.local/share/kali-portable-clone/`, with a launcher in `~/.local/bin/`. Custom `XDG_DATA_HOME` is respected. PATH is not changed.
 
-`kali-clone: command not found` bo‘lsa to‘liq yo‘l bilan ishlating:
+If the short command is unavailable, use its full path. Update by running `python3 install.py` from a new source checkout.
 
-```bash
-"$HOME/.local/bin/kali-clone" doctor
-```
+Uninstall with `python3 uninstall.py`. It removes the helper, not your disks or personal data.
 
-## Yangilash / olib tashlash
-
-Yangi repo nusxasidan `python3 install.py` ni qayta bajaring.
-
-```bash
-python3 uninstall.py
-```
-
-Olib tashlash faqat yordamchining o‘z fayllarini o‘chiradi; disklar va boshqa
-foydalanuvchi fayllariga tegmaydi.
+Clonezilla/Kali ISO files are not bundled. Continue with [boot USB preparation](03_FLASH.md).
